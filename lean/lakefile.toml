@@ -1,0 +1,15 @@
+name = "indexical-lean"
+version = "0.1.0"
+defaultTargets = ["indexical-lean"]
+
+[[lean_lib]]
+name = "IndexicalLean"
+
+[[lean_exe]]
+name = "indexical-lean"
+root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0" 
