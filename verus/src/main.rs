@@ -2,7 +2,9 @@
 
 use vstd::prelude::*;
 
+mod bits;
 mod bitset;
+mod iters;
 
 verus! {
 
