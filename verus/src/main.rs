@@ -2,27 +2,31 @@
 
 use vstd::prelude::*;
 
+use crate::bitset::Bitset;
+
 mod bits;
 mod bitset;
 mod iters;
 
 verus! {
 
-pub assume_specification[ usize::div_ceil ](lhs: usize, rhs: usize) -> (r: usize)
-  requires rhs > 0,
-  ensures r == (lhs as int + rhs as int - 1) / (rhs as int);
-
-
-fn test_div_ceil() {
-  let a = 0usize.div_ceil(64);
-  let b = 64usize.div_ceil(64);
-  let c = 65usize.div_ceil(64);
-  let d = usize::MAX.div_ceil(1);
-  assert(a == 0 && b == 1 && c == 2 && d == usize::MAX);
-}
-
 fn main() {
-    assert(1 == 0 + 1);
+  let mut s = Bitset::empty(16);
+  s.insert(10);
+  assert(s@.contains(10));
+
+  let mut t = Bitset::empty(16);
+  t.insert(10);
+  t.insert(3);
+  let s_in_t = s.is_subset(&t);
+  let t_in_s = t.is_subset(&s);
+  assert(s_in_t);
+  assert(!t_in_s) by { assert(t@.contains(3)); }
+
+  let unchanged = t.union(&s);
+  assert(!unchanged);
+  let changed = s.union(&t);
+  assert(changed && s@.contains(3));
 }
 
 } // verus!

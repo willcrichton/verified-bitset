@@ -1,12 +1,12 @@
-name = "indexical-lean"
+name = "bitset"
 version = "0.1.0"
-defaultTargets = ["indexical-lean"]
+defaultTargets = ["bitset"]
 
 [[lean_lib]]
-name = "IndexicalLean"
+name = "Bitset"
 
 [[lean_exe]]
-name = "indexical-lean"
+name = "bitset"
 root = "Main"
 
 [[require]]
