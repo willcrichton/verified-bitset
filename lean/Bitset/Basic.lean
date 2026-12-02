@@ -56,8 +56,8 @@ def unionImpWords {n} (s t : Vector UInt64 n) : Vector UInt64 n × Bool := Id.ru
 open Std.WP in
 set_option experimental.vcgen true in
 theorem unionImpWords_spec {n} (s t : Vector UInt64 n) :
-    let (words', Δ) := unionImpWords s t
-    (∀ j : Fin n, words'[j] = s[j] ||| t[j])
+    let (s', Δ) := unionImpWords s t
+    (∀ j : Fin n, s'[j] = s[j] ||| t[j])
     ∧ Δ = !t.isEqv s UInt64.wordSubset := by
   generalize h : unionImpWords s t = r
   apply Id.of_run_eq_wp h
@@ -70,9 +70,9 @@ theorem unionImpWords_spec {n} (s t : Vector UInt64 n) :
   with finish [Subarray.array, Subarray.start, Subarray.stop, Vector.isEqv_iff_rel]
 
 def unionImp (s t : Bitset d) : Bitset d × Bool :=
-  let (eq := _) (words', Δ) := unionImpWords s.words t.words
+  let (eq := _) (sw', Δ) := unionImpWords s.words t.words
   let s' := {
-    words := words',
+    words := sw',
     wf := by grind [unionImpWords_spec, s.wf, t.wf]
   }
   (s', Δ)
